@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Feliz Cumpleaños! ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand y Pacifico -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 45%, #ffdfba 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .font-romantic {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Animación de latido suave */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.12); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.4s infinite ease-in-out;
+        }
+
+        /* Arena dedicada exclusivamente al corazón para evitar solapamientos */
+        #arena {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1.5px dashed rgba(244, 63, 94, 0.25);
+        }
+
+        @media (min-width: 640px) {
+            #arena {
+                height: 340px;
+            }
+        }
+
+        /* Botón del corazón: siempre dentro de #arena */
+        #heart-btn {
+            position: absolute;
+            width: 116px;
+            height: 116px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            -webkit-tap-highlight-color: transparent;
+            filter: drop-shadow(0 12px 20px rgba(244, 63, 94, 0.35));
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease,
+                        filter 0.3s ease;
+        }
+
+        #heart-btn.ready-to-click {
+            filter: drop-shadow(0 0 26px rgba(244, 63, 94, 0.85));
+        }
+
+        #heart-btn:active {
+            transform: scale(0.88);
+        }
+
+        /* Animación de aparición para las tarjetas */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Corazones flotantes de fondo */
+        .bg-heart {
+            position: fixed;
+            color: rgba(244, 63, 94, 0.14);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Integración suave de la foto recortada */
+        .baby-photo-blend {
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 12px 18px rgba(225, 29, 72, 0.18));
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 text-rose-900 select-none relative">
+
+    <!-- Canvas nativo para la lluvia de confeti y corazones -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Contenedor de corazones flotantes decorativos -->
+    <div id="bg-hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- DIAPOSITIVA 0: Juego de la broma del corazón -->
+    <main id="slide-0" class="relative z-10 w-full max-w-md bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-5 sm:p-7 text-center">
+        <!-- Encabezado de texto separado del área de movimiento -->
+        <header class="mb-4">
+            <h1 id="main-title" class="font-romantic text-2xl sm:text-3xl text-rose-600 mb-2 drop-shadow-sm leading-tight transition-all duration-300">
+                ¡Toca 35 veces el corazón para descubrir tu regalo!
+            </h1>
+
+            <p id="sub-title" class="text-sm sm:text-base font-semibold text-rose-800/85 mb-3 min-h-[1.5rem] transition-all duration-300">
+                A ver si llegas al final... ❤️
+            </p>
+
+            <!-- Contador -->
+            <div id="counter-badge" class="inline-flex items-center gap-2 px-5 py-1.5 bg-white/90 rounded-full shadow-sm border border-rose-200/80 text-rose-600 font-bold text-base sm:text-lg transition-all duration-300">
+                <span id="counter-text">0 / 35</span>
+            </div>
+        </header>
+
+        <!-- Arena exclusiva para el corazón (nunca se sobrepone al texto) -->
+        <div id="arena">
+            <button id="heart-btn" aria-label="Tocar corazón" class="animate-heartbeat">
+                <svg viewBox="0 0 24 24" class="w-full h-full transition-transform" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="50%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#e11d48"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <!-- Brillo para dar volumen -->
+                    <path fill="rgba(255,255,255,0.35)" d="M7.5 5.2c-1.8 0-3.2 1.3-3.2 3.1 0 .6.2 1.1.4 1.6.1.2.4.2.5 0 .4-.9 1.2-2.6 2.8-3.2.2-.1.2-.4 0-.5-.1-.6-.3-1-.5-1z"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- DIAPOSITIVA 1: Mensaje de cumpleaños desbloqueado -->
+    <section id="slide-1" class="hidden relative z-20 max-w-md w-full bg-white/85 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-7 sm:p-9 text-center animate-pop-in">
+        <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-3xl shadow-inner">
+            🎉
+        </div>
+
+        <h2 class="font-romantic text-3xl sm:text-4xl text-rose-600 mb-4">
+            ¡Feliz cumpleaños!
+        </h2>
+
+        <p class="text-rose-900 font-semibold text-lg sm:text-xl leading-relaxed mb-7">
+            Disfruta de este día, te mando un abrazo y un beso inmenso mi flaquita.
+        </p>
+
+        <button id="continue-btn" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/60 transition-all transform active:scale-95 text-lg">
+            Continuar →
+        </button>
+    </section>
+
+    <!-- DIAPOSITIVA 2: Foto de bebé integrada directamente -->
+    <section id="slide-2" class="hidden relative z-20 max-w-md w-full bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-6 sm:p-8 text-center animate-pop-in">
+        <div class="relative mx-auto mb-5 w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center rounded-3xl bg-gradient-to-b from-rose-50/70 to-amber-50/60 p-3 shadow-inner border border-rose-100/80 overflow-hidden">
+            <img id="baby-img"
+                src="./bebe.png"
+                alt="Foto de bebé"
+                 class="baby-photo-blend w-full h-full object-contain rounded-2xl transition-transform duration-500 hover:scale-105">
+        </div>
+
+        <p class="font-romantic text-2xl sm:text-3xl text-rose-600 leading-snug mb-6 drop-shadow-sm">
+            Sigues teniendo esos ojos hermosos que tenías de bebé
+        </p>
+
+        <button id="back-btn" class="py-2.5 px-7 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
+            ← Volver
+        </button>
+    </section>
+
+    <script>
+        const slide0 = document.getElementById('slide-0');
+        const slide1 = document.getElementById('slide-1');
+        const slide2 = document.getElementById('slide-2');
+        const arena = document.getElementById('arena');
+        const heartBtn = document.getElementById('heart-btn');
+        const mainTitle = document.getElementById('main-title');
+        const subTitle = document.getElementById('sub-title');
+        const counterBadge = document.getElementById('counter-badge');
+        const counterText = document.getElementById('counter-text');
+        const continueBtn = document.getElementById('continue-btn');
+        const backBtn = document.getElementById('back-btn');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let clicks = 0;
+
+        // Crear corazones flotantes decorativos en el fondo
+        function createBackgroundHearts() {
+            const container = document.getElementById('bg-hearts-container');
+            const symbols = ['❤️', '💖', '💕', '💗'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('span');
+                el.className = 'bg-heart';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${16 + Math.random() * 20}px`;
+                el.style.animationDuration = `${8 + Math.random() * 8}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // Centrar el corazón dentro de #arena al inicio
+        function centerHeartInArena() {
+            const btnW = heartBtn.offsetWidth || 116;
+            const btnH = heartBtn.offsetHeight || 116;
+            const left = Math.max(0, (arena.clientWidth - btnW) / 2);
+            const top = Math.max(0, (arena.clientHeight - btnH) / 2);
+            heartBtn.style.left = `${left}px`;
+            heartBtn.style.top = `${top}px`;
+        }
+
+        // Mover el corazón a una posición aleatoria estrictamente dentro de #arena
+        function moveHeartInArena() {
+            const padding = 14;
+            const btnW = heartBtn.offsetWidth || 116;
+            const btnH = heartBtn.offsetHeight || 116;
+            const maxX = Math.max(padding, arena.clientWidth - btnW - padding);
+            const maxY = Math.max(padding, arena.clientHeight - btnH - padding);
+
+            const currentX = parseFloat(heartBtn.style.left) || 0;
+            const currentY = parseFloat(heartBtn.style.top) || 0;
+
+            let nextX = padding;
+            let nextY = padding;
+            let attempts = 0;
+
+            // Intentar elegir una posición distinta a la actual para que el salto se note
+            do {
+                nextX = padding + Math.random() * Math.max(0, maxX - padding);
+                nextY = padding + Math.random() * Math.max(0, maxY - padding);
+                attempts++;
+            } while (Math.hypot(nextX - currentX, nextY - currentY) < 70 && attempts < 12);
+
+            heartBtn.style.left = `${nextX}px`;
+            heartBtn.style.top = `${nextY}px`;
+        }
+
+        // Lluvia de confeti y corazones en canvas nativo
+        function launchConfetti() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#fb7185', '#f43f5e', '#e11d48', '#fbbf24', '#fda4af', '#ffffff'];
+            const particles = [];
+
+            for (let i = 0; i < 110; i++) {
+                particles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 120,
+                    y: window.innerHeight / 2 + (Math.random() - 0.5) * 60,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    size: 6 + Math.random() * 7,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vr: (Math.random() - 0.5) * 12,
+                    gravity: 0.32,
+                    isHeart: Math.random() > 0.65
+                });
+            }
+
+            let frames = 0;
+            function animate() {
+                frames++;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rotation += p.vr;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+
+                    if (p.isHeart) {
+                        ctx.font = `${p.size * 2.2}px serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('❤', 0, 0);
+                    } else {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    }
+                    ctx.restore();
+                });
+
+                if (frames < 180) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // Mecánica de la broma: solo se mueve al hacer clic o tocarlo
+        function handleHeartClick() {
+            clicks++;
+
+            if (clicks === 1) {
+                counterText.textContent = '1 / 35';
+                moveHeartInArena();
+            } else if (clicks === 2) {
+                counterText.textContent = '2 / 35';
+                moveHeartInArena();
+            } else if (clicks === 3) {
+                mainTitle.textContent = '¡Es broma! 😂';
+                subTitle.textContent = 'Vuelve a tocarlo';
+                counterText.textContent = '😉';
+                moveHeartInArena();
+            } else if (clicks === 4) {
+                mainTitle.textContent = '¡Casi! 😜';
+                subTitle.innerHTML = 'Una última vez, <span class="text-rose-600 font-bold">lo prometo</span>';
+                counterBadge.classList.add('opacity-0', 'scale-90');
+                heartBtn.classList.add('ready-to-click');
+                moveHeartInArena();
+            } else if (clicks === 5) {
+                heartBtn.style.transform = 'scale(0)';
+                heartBtn.style.opacity = '0';
+                launchConfetti();
+                setTimeout(() => {
+                    slide0.classList.add('hidden');
+                    slide1.classList.remove('hidden');
+                }, 220);
+            }
+        }
+
+        heartBtn.addEventListener('click', handleHeartClick);
+
+        continueBtn.addEventListener('click', () => {
+            slide1.classList.add('hidden');
+            slide2.classList.remove('hidden');
+        });
+
+        backBtn.addEventListener('click', () => {
+            slide2.classList.add('hidden');
+            slide1.classList.remove('hidden');
+        });
+
+        window.addEventListener('load', () => {
+            createBackgroundHearts();
+            centerHeartInArena();
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            if (clicks === 0) {
+                centerHeartInArena();
+            } else if (clicks < 5) {
+                moveHeartInArena();
+            }
+        });
+    </script>
+</body>
+</html>
