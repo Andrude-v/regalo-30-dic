@@ -7,7 +7,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Quicksand y Pacifico -->
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Quicksand', sans-serif;
@@ -19,6 +19,22 @@
 
         .font-romantic {
             font-family: 'Pacifico', cursive;
+        }
+
+        /* Estilo suave de la reflexión */
+        .reflection-quote {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 400;
+            color: rgba(190, 24, 93, 0.78);
+            line-height: 1.65;
+        }
+
+        /* Letra de la última diapositiva igual a la captura */
+        .final-caption {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #9d174d;
+            line-height: 1.5;
         }
 
         /* Animación de latido suave */
@@ -121,7 +137,6 @@
 
     <!-- DIAPOSITIVA 0: Juego de la broma del corazón -->
     <main id="slide-0" class="relative z-10 w-full max-w-md bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-5 sm:p-7 text-center">
-        <!-- Encabezado de texto separado del área de movimiento -->
         <header class="mb-4">
             <h1 id="main-title" class="font-romantic text-2xl sm:text-3xl text-rose-600 mb-2 drop-shadow-sm leading-tight transition-all duration-300">
                 ¡Toca 35 veces el corazón para descubrir tu regalo!
@@ -131,13 +146,11 @@
                 A ver si llegas al final... ❤️
             </p>
 
-            <!-- Contador -->
             <div id="counter-badge" class="inline-flex items-center gap-2 px-5 py-1.5 bg-white/90 rounded-full shadow-sm border border-rose-200/80 text-rose-600 font-bold text-base sm:text-lg transition-all duration-300">
                 <span id="counter-text">0 / 35</span>
             </div>
         </header>
 
-        <!-- Arena exclusiva para el corazón (nunca se sobrepone al texto) -->
         <div id="arena">
             <button id="heart-btn" aria-label="Tocar corazón" class="animate-heartbeat">
                 <svg viewBox="0 0 24 24" class="w-full h-full transition-transform" xmlns="http://www.w3.org/2000/svg">
@@ -149,7 +162,6 @@
                         </linearGradient>
                     </defs>
                     <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    <!-- Brillo para dar volumen -->
                     <path fill="rgba(255,255,255,0.35)" d="M7.5 5.2c-1.8 0-3.2 1.3-3.2 3.1 0 .6.2 1.1.4 1.6.1.2.4.2.5 0 .4-.9 1.2-2.6 2.8-3.2.2-.1.2-.4 0-.5-.1-.6-.3-1-.5-1z"/>
                 </svg>
             </button>
@@ -167,50 +179,128 @@
         </h2>
 
         <p class="text-rose-900 font-semibold text-lg sm:text-xl leading-relaxed mb-7">
-            Disfruta de este día, te mando un abrazo y un beso inmenso mi flaquita. Te dejo una reflexion...
+            Disfruta de este día, te mando un abrazo y un beso inmenso mi flaquita. Te dejo una pequeña reflexión.
         </p>
 
-        <button id="continue-btn" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/60 transition-all transform active:scale-95 text-lg">
+        <button id="next-btn-1" class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/60 transition-all transform active:scale-95 text-lg">
             Continuar →
         </button>
     </section>
 
-    <!-- DIAPOSITIVA 2: Foto de bebé integrada directamente -->
-    <section id="slide-2" class="hidden relative z-20 max-w-md w-full bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-6 sm:p-8 text-center animate-pop-in">
+    <!-- DIAPOSITIVA 2: Reflexión inicial -->
+    <section id="slide-2" class="hidden relative z-20 max-w-md w-full bg-white/85 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-7 sm:p-9 text-center animate-pop-in">
+        <p class="reflection-quote text-lg sm:text-xl mb-7">
+            Sé que el cumplir años te pesa, y te obsesionas con que pasan los años y te haces más viejita jijiji. Pero realmente eres una adolescente y te explico por qué...
+        </p>
+
+        <div class="flex gap-3">
+            <button id="back-btn-2" class="flex-1 py-2.5 px-5 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
+                ← Volver
+            </button>
+            <button id="next-btn-2" class="flex-1 py-2.5 px-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-md shadow-rose-300/60 transition-all transform active:scale-95 text-sm sm:text-base">
+                Siguiente →
+            </button>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 3: 17 años siendo adulta -->
+    <section id="slide-3" class="hidden relative z-20 max-w-md w-full bg-white/85 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-7 sm:p-9 text-center animate-pop-in">
+        <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-3xl shadow-inner">
+            ✨
+        </div>
+
+        <p class="reflection-quote text-lg sm:text-xl mb-7">
+            Cuando cumplimos 18 años somos mayores de edad, pero en verdad empezamos a aprender a ser adultos... Así que piénsalo de esta manera: vas a cumplir 17 años siendo adulta.
+        </p>
+
+        <div class="flex gap-3">
+            <button id="back-btn-3" class="flex-1 py-2.5 px-5 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
+                ← Volver
+            </button>
+            <button id="next-btn-3" class="flex-1 py-2.5 px-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-md shadow-rose-300/60 transition-all transform active:scale-95 text-sm sm:text-base">
+                Siguiente →
+            </button>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 4: Cierre -->
+    <section id="slide-4" class="hidden relative z-20 max-w-md w-full bg-white/85 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-7 sm:p-9 text-center animate-pop-in">
+        <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-3xl shadow-inner">
+            💖
+        </div>
+
+        <p class="reflection-quote text-lg sm:text-xl mb-7">
+            Todavía tienes una larga vida por delante para seguir aprendiendo, experimentar y disfrutar de la vida.
+        </p>
+
+        <div class="flex gap-3">
+            <button id="back-btn-4" class="flex-1 py-2.5 px-5 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
+                ← Volver
+            </button>
+            <button id="next-btn-4" class="flex-1 py-2.5 px-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-md shadow-rose-300/60 transition-all transform active:scale-95 text-sm sm:text-base">
+                Siguiente →
+            </button>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 5 (ÚLTIMA): Foto de bebé integrada directamente -->
+    <section id="slide-5" class="hidden relative z-20 max-w-md w-full bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-white p-6 sm:p-8 text-center animate-pop-in">
         <div class="relative mx-auto mb-5 w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center rounded-3xl bg-gradient-to-b from-rose-50/70 to-amber-50/60 p-3 shadow-inner border border-rose-100/80 overflow-hidden">
             <img id="baby-img"
-                src="./bebe.png"
-                alt="Foto de bebé"
+                 src="./bebe.png"
+                 alt="Foto de bebé"
                  class="baby-photo-blend w-full h-full object-contain rounded-2xl transition-transform duration-500 hover:scale-105">
         </div>
 
-        <p class="font-romantic text-2xl sm:text-3xl text-rose-600 leading-snug mb-6 drop-shadow-sm">
-            Sigues teniendo esos ojos hermosos que tenías de bebé
+        <p class="final-caption text-lg sm:text-xl mb-6">
+            Por cierto, antes de que se me olvide, sigues teniendo esos ojos hermosos que tenías de bebé
         </p>
 
-        <button id="back-btn" class="py-2.5 px-7 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
-            ← Volver
-        </button>
+        <div class="flex gap-3">
+            <button id="back-btn-5" class="flex-1 py-2.5 px-5 bg-white/95 hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border border-rose-200 shadow-sm transition-all transform active:scale-95 text-sm sm:text-base">
+                ← Volver
+            </button>
+            <button id="restart-btn" class="flex-1 py-2.5 px-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-md shadow-rose-300/60 transition-all transform active:scale-95 text-sm sm:text-base">
+                Volver al inicio
+            </button>
+        </div>
     </section>
 
     <script>
         const slide0 = document.getElementById('slide-0');
         const slide1 = document.getElementById('slide-1');
         const slide2 = document.getElementById('slide-2');
+        const slide3 = document.getElementById('slide-3');
+        const slide4 = document.getElementById('slide-4');
+        const slide5 = document.getElementById('slide-5');
         const arena = document.getElementById('arena');
         const heartBtn = document.getElementById('heart-btn');
         const mainTitle = document.getElementById('main-title');
         const subTitle = document.getElementById('sub-title');
         const counterBadge = document.getElementById('counter-badge');
         const counterText = document.getElementById('counter-text');
-        const continueBtn = document.getElementById('continue-btn');
-        const backBtn = document.getElementById('back-btn');
+        const nextBtn1 = document.getElementById('next-btn-1');
+        const backBtn2 = document.getElementById('back-btn-2');
+        const nextBtn2 = document.getElementById('next-btn-2');
+        const backBtn3 = document.getElementById('back-btn-3');
+        const nextBtn3 = document.getElementById('next-btn-3');
+        const backBtn4 = document.getElementById('back-btn-4');
+        const nextBtn4 = document.getElementById('next-btn-4');
+        const backBtn5 = document.getElementById('back-btn-5');
+        const restartBtn = document.getElementById('restart-btn');
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
 
         let clicks = 0;
 
-        // Crear corazones flotantes decorativos en el fondo
+        function showSlide(fromSlide, toSlide) {
+            fromSlide.classList.add('hidden');
+            toSlide.classList.remove('hidden');
+            toSlide.classList.remove('animate-pop-in');
+            void toSlide.offsetWidth;
+            toSlide.classList.add('animate-pop-in');
+        }
+
         function createBackgroundHearts() {
             const container = document.getElementById('bg-hearts-container');
             const symbols = ['❤️', '💖', '💕', '💗'];
@@ -226,7 +316,6 @@
             }
         }
 
-        // Centrar el corazón dentro de #arena al inicio
         function centerHeartInArena() {
             const btnW = heartBtn.offsetWidth || 116;
             const btnH = heartBtn.offsetHeight || 116;
@@ -236,7 +325,6 @@
             heartBtn.style.top = `${top}px`;
         }
 
-        // Mover el corazón a una posición aleatoria estrictamente dentro de #arena
         function moveHeartInArena() {
             const padding = 14;
             const btnW = heartBtn.offsetWidth || 116;
@@ -251,7 +339,6 @@
             let nextY = padding;
             let attempts = 0;
 
-            // Intentar elegir una posición distinta a la actual para que el salto se note
             do {
                 nextX = padding + Math.random() * Math.max(0, maxX - padding);
                 nextY = padding + Math.random() * Math.max(0, maxY - padding);
@@ -262,7 +349,6 @@
             heartBtn.style.top = `${nextY}px`;
         }
 
-        // Lluvia de confeti y corazones en canvas nativo
         function launchConfetti() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -320,7 +406,6 @@
             animate();
         }
 
-        // Mecánica de la broma: solo se mueve al hacer clic o tocarlo
         function handleHeartClick() {
             clicks++;
 
@@ -346,22 +431,33 @@
                 heartBtn.style.opacity = '0';
                 launchConfetti();
                 setTimeout(() => {
-                    slide0.classList.add('hidden');
-                    slide1.classList.remove('hidden');
+                    showSlide(slide0, slide1);
                 }, 220);
             }
         }
 
         heartBtn.addEventListener('click', handleHeartClick);
 
-        continueBtn.addEventListener('click', () => {
-            slide1.classList.add('hidden');
-            slide2.classList.remove('hidden');
-        });
+        nextBtn1.addEventListener('click', () => showSlide(slide1, slide2));
+        backBtn2.addEventListener('click', () => showSlide(slide2, slide1));
+        nextBtn2.addEventListener('click', () => showSlide(slide2, slide3));
+        backBtn3.addEventListener('click', () => showSlide(slide3, slide2));
+        nextBtn3.addEventListener('click', () => showSlide(slide3, slide4));
+        backBtn4.addEventListener('click', () => showSlide(slide4, slide3));
+        nextBtn4.addEventListener('click', () => showSlide(slide4, slide5));
+        backBtn5.addEventListener('click', () => showSlide(slide5, slide4));
 
-        backBtn.addEventListener('click', () => {
-            slide2.classList.add('hidden');
-            slide1.classList.remove('hidden');
+        restartBtn.addEventListener('click', () => {
+            clicks = 0;
+            mainTitle.textContent = '¡Toca 35 veces el corazón para descubrir tu regalo!';
+            subTitle.textContent = 'A ver si llegas al final... ❤️';
+            counterText.textContent = '0 / 35';
+            counterBadge.classList.remove('opacity-0', 'scale-90');
+            heartBtn.classList.remove('ready-to-click');
+            heartBtn.style.opacity = '1';
+            heartBtn.style.transform = 'scale(1)';
+            showSlide(slide5, slide0);
+            centerHeartInArena();
         });
 
         window.addEventListener('load', () => {
